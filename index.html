@@ -1143,6 +1143,95 @@
       gap: 12px;
     }
     .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+    .footer-legal { display: flex; gap: 18px; }
+    .footer-legal a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .footer-legal a:hover { color: #fff; }
+    .footer-legal a:active { opacity: 0.7; }
+    .footer-legal a:focus-visible, .footer-links a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 2px; }
+
+    /* ── LEGAL PAGES ── */
+    .legal-section { padding: 84px 0; }
+    .legal-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 640px) { .legal-section { padding: 56px 0; } .legal-wrap { padding: 0 16px; } }
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+    }
+    .legal-toc { position: sticky; top: 110px; }
+    .legal-toc-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .legal-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid rgba(30,58,95,0.12); }
+    .legal-toc a {
+      display: block; padding: 6px 0 6px 16px; margin-left: -1px;
+      border-left: 2px solid transparent;
+      font-size: 13px; line-height: 1.45; color: var(--text-mid);
+      text-decoration: none; cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .legal-toc a:hover { color: var(--navy); border-left-color: var(--gold); }
+    .legal-toc a:active { color: var(--gold); }
+    .legal-toc a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+    .legal-meta {
+      display: flex; flex-wrap: wrap; gap: 8px 28px;
+      padding: 16px 20px; margin-bottom: 36px;
+      background: var(--cream); border-radius: 10px;
+      font-size: 13px; color: var(--text-mid);
+    }
+    .legal-meta strong { color: var(--navy); font-weight: 600; }
+    .legal-body { max-width: 720px; }
+    .legal-body > p, .legal-body li { font-size: 15px; line-height: 1.78; color: var(--text-mid); }
+    .legal-body > p { margin-bottom: 16px; }
+    .legal-body h2 {
+      font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.015em;
+      margin: 44px 0 14px; scroll-margin-top: 110px;
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    .legal-body h2 .legal-num { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: var(--gold); min-width: 20px; }
+    .legal-body ul { margin: 0 0 16px; padding-left: 20px; list-style: disc; }
+    .legal-body li { margin-bottom: 6px; }
+    .legal-body li::marker { color: var(--gold); }
+    .legal-body a { color: var(--navy); text-decoration: underline; text-decoration-color: rgba(200,150,58,0.6); text-underline-offset: 3px; cursor: pointer; }
+    .legal-body a:hover { text-decoration-color: var(--gold); }
+    .legal-body a:active { color: var(--gold); }
+    .legal-body a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+    .legal-body .legal-dl { margin: 0 0 16px; padding: 0; list-style: none; }
+    .legal-dl li { padding: 10px 0; border-bottom: 1px solid rgba(30,58,95,0.08); margin: 0; }
+    .legal-dl li strong { color: var(--navy); font-weight: 600; }
+    .legal-table-wrap { overflow-x: auto; margin: 8px 0 24px; border: 1px solid rgba(30,58,95,0.1); border-radius: 10px; }
+    .legal-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.6; min-width: 640px; }
+    .legal-table th {
+      text-align: left; background: var(--navy); color: #fff;
+      font-weight: 600; font-size: 12px; letter-spacing: 0.04em; padding: 12px 14px;
+    }
+    .legal-table td { padding: 14px; vertical-align: top; color: var(--text-mid); border-top: 1px solid rgba(30,58,95,0.08); }
+    .legal-table td:first-child { color: var(--navy); font-weight: 600; }
+    .legal-table tr:nth-child(even) td { background: rgba(248,246,241,0.7); }
+    .legal-note {
+      margin: 8px 0 20px; padding: 16px 20px;
+      border-left: 3px solid var(--gold); background: rgba(200,150,58,0.07);
+      border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.7; color: var(--text-dark);
+    }
+    .legal-address { font-size: 15px; line-height: 1.9; color: var(--text-mid); }
+    .legal-address strong { color: var(--navy); }
+    @media (max-width: 900px) {
+      .legal-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .legal-toc { position: static; padding: 20px; background: var(--cream); border-radius: 10px; }
+      .legal-toc ol { columns: 2; column-gap: 20px; }
+    }
+    @media (max-width: 520px) {
+      .legal-toc ol { columns: 1; }
+      .legal-body h2 { font-size: 20px; }
+    }
     .footer-social { display: flex; gap: 10px; }
     .social-btn {
       width: 36px;
@@ -1771,12 +1860,6 @@
           </div>
         </div>
       </div>
-
-      <div style="margin-top:48px;padding:28px 30px;background:rgba(30,58,95,0.04);border-left:4px solid var(--navy);border-radius:0 10px 10px 0;max-width:660px;">
-        <h3 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:8px;">Questions about giving?</h3>
-        <p style="font-size:14px;color:var(--text-mid);margin-bottom:16px;line-height:1.7;">If you have questions about tithing, tax certificates, or special offerings, our team is happy to help.</p>
-        <a class="btn-outline" onclick="showPage('contact')">Contact Us</a>
-      </div>
     </div>
   </section>
 </div>
@@ -2085,6 +2168,15 @@
                 <div class="i-value">013 242 5004</div>
               </div>
             </div>
+            <a class="info-box map-link" href="https://wa.me/27750965794" target="_blank" rel="noopener noreferrer">
+              <div class="i-icon">
+                <svg width="18" height="18" fill="none" stroke="var(--navy)" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21l1.65-4.95A9 9 0 1112 21a8.96 8.96 0 01-4.95-1.48L3 21z"/></svg>
+              </div>
+              <div>
+                <div class="i-label">WhatsApp</div>
+                <div class="i-value">+27 75 096 5794</div>
+              </div>
+            </a>
             <a class="info-box map-link" href="mailto:middtacsa@gmail.com">
               <div class="i-icon">
                 <svg width="18" height="18" fill="none" stroke="var(--navy)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -2596,6 +2688,240 @@
 </div>
 <!-- ═══════════════════ END GALLERY ═══════════════════ -->
 
+<!-- ═══════════════════ PRIVACY POLICY PAGE ═══════════════════ -->
+<div id="page-privacy" class="page">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <p class="eyebrow-light">Your Information</p>
+      <h1>Privacy Policy</h1>
+      <div class="hero-divider"></div>
+      <p>What personal information we collect through this website, why we collect it, who else handles it, and your rights under POPIA.</p>
+    </div>
+  </div>
+
+  <section class="bg-white legal-section">
+    <div class="legal-wrap">
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-label="Privacy Policy sections">
+          <div class="legal-toc-label">On this page</div>
+          <ol>
+            <li><a href="#pp-1" onclick="event.preventDefault();legalJump('pp-1')">Who we are</a></li>
+            <li><a href="#pp-2" onclick="event.preventDefault();legalJump('pp-2')">What we collect and why</a></li>
+            <li><a href="#pp-3" onclick="event.preventDefault();legalJump('pp-3')">How we use your information</a></li>
+            <li><a href="#pp-4" onclick="event.preventDefault();legalJump('pp-4')">Our lawful basis</a></li>
+            <li><a href="#pp-5" onclick="event.preventDefault();legalJump('pp-5')">Third-party services</a></li>
+            <li><a href="#pp-6" onclick="event.preventDefault();legalJump('pp-6')">Cookies</a></li>
+            <li><a href="#pp-7" onclick="event.preventDefault();legalJump('pp-7')">Children</a></li>
+            <li><a href="#pp-8" onclick="event.preventDefault();legalJump('pp-8')">Photos of people</a></li>
+            <li><a href="#pp-9" onclick="event.preventDefault();legalJump('pp-9')">Your rights</a></li>
+            <li><a href="#pp-10" onclick="event.preventDefault();legalJump('pp-10')">Keeping your information safe</a></li>
+            <li><a href="#pp-11" onclick="event.preventDefault();legalJump('pp-11')">Giving and bank details</a></li>
+            <li><a href="#pp-12" onclick="event.preventDefault();legalJump('pp-12')">Changes to this policy</a></li>
+            <li><a href="#pp-13" onclick="event.preventDefault();legalJump('pp-13')">Contact us</a></li>
+          </ol>
+        </nav>
+
+        <article class="legal-body">
+          <div class="legal-meta">
+            <span><strong>Effective date:</strong> 3 December 2026</span>
+            <span><strong>Last updated:</strong> 22 November 2026</span>
+          </div>
+
+          <p>The Alliance Church South Africa, Middelburg ("TACSA Middelburg", "the Church", "we", "us") respects your privacy. This policy explains what personal information we collect through this website, why we collect it, who else handles it, and the rights you have under the Protection of Personal Information Act 4 of 2013 ("POPIA").</p>
+
+          <h2 id="pp-1"><span class="legal-num">1</span>Who we are</h2>
+          <p>The "responsible party" for your personal information is:</p>
+          <ul class="legal-dl">
+            <li><strong>Name:</strong> The Alliance Church South Africa, Middelburg (a branch of The Alliance Church In South Africa, TACSA; NPO registration number 145-380)</li>
+            <li><strong>Address:</strong> 450 Church Street, Mhluzi, Middelburg, 1053, Mpumalanga, South Africa</li>
+            <li><strong>Phone:</strong> 013 242 5004</li>
+            <li><strong>Email:</strong> <a href="mailto:middtacsa@gmail.com">middtacsa@gmail.com</a></li>
+            <li><strong>Information Officers:</strong> George Ndlovu (Information Officer) and Porcia Sgudu (Deputy Information Officer)</li>
+          </ul>
+
+          <h2 id="pp-2"><span class="legal-num">2</span>What we collect and why</h2>
+          <p>This website has no user accounts, no online payments and no analytics or advertising tools. We only receive information you choose to send us, plus limited technical data that the services described below pick up automatically.</p>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr><th>When you…</th><th>What we receive</th><th>Why we use it</th><th>Who else handles it</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Use the Contact form</td><td>Your name, email address, phone number (optional) and message</td><td>To reply to your enquiry or arrange a visit</td><td>The form does not save anything on our website. When you press Send, it opens WhatsApp with your details pre-filled for the Church's WhatsApp number (+27 75 096 5794). WhatsApp, operated by Meta, handles the message once you send it.</td></tr>
+                <tr><td>Email or phone us</td><td>Whatever you tell us, plus your email address or number</td><td>To respond to you</td><td>Our email provider (Google Mail) and mobile network</td></tr>
+                <tr><td>Visit the website</td><td>Your IP address and basic device and browser details, which are visible to the services that deliver the site (see section 5)</td><td>To load pages, fonts and styling correctly</td><td>Our hosting provider Vercel Inc. (United States), Google (fonts), Tailwind CSS (styling library)</td></tr>
+                <tr><td>Tap an address or map link</td><td>Your device sends a map search to Google Maps or Apple Maps</td><td>To show you how to find the Church</td><td>Google or Apple, under their own privacy policies</td></tr>
+                <tr><td>Tap our Facebook link</td><td>Leaves this site and opens Facebook</td><td>To follow the Church's page</td><td>Meta, under its own privacy policy</td></tr>
+                <tr><td>Give by bank transfer (EFT)</td><td>Your name and amount appear on our bank statement</td><td>To record your giving, and to issue a receipt on request</td><td>Our bank (Standard Bank)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>We do not ask you for special personal information (such as health details, or your religious beliefs) through this website. If you choose to share it in a message, we will only use it to respond to you and to provide pastoral care you have asked for.</p>
+
+          <h2 id="pp-3"><span class="legal-num">3</span>How we use your information</h2>
+          <p>We use personal information only to:</p>
+          <ul>
+            <li>respond to enquiries, prayer requests and visit requests;</li>
+            <li>keep our giving and accounting records, and provide receipts on request;</li>
+            <li>run and communicate church activities, services and events; and</li>
+            <li>meet our legal and administrative obligations.</li>
+          </ul>
+          <p>We do not sell your information, and we do not use it for advertising or profiling.</p>
+
+          <h2 id="pp-4"><span class="legal-num">4</span>Our lawful basis</h2>
+          <p>We process your information because you have given it to us for a specific purpose (consent), because we need it to respond to your request, or because we have a legitimate interest in running the Church that does not override your privacy. You can withdraw consent at any time (see section 9).</p>
+
+          <h2 id="pp-5"><span class="legal-num">5</span>Third-party services this website uses</h2>
+          <p>When you load the site, your browser connects directly to some outside services, which can see your IP address and browser details:</p>
+          <ul>
+            <li><strong>Google Fonts</strong> delivers the typefaces used on the site.</li>
+            <li><strong>Tailwind CSS (cdn.tailwindcss.com)</strong> delivers the styling library.</li>
+            <li><strong>Our hosting provider</strong> (Vercel, based in the United States) serves the pages and may keep standard server logs.</li>
+            <li><strong>WhatsApp (Meta), Google Maps, Apple Maps and Facebook</strong> only receive information if you tap one of their links or send a message through them.</li>
+          </ul>
+          <p>These providers may be based outside South Africa. Where that is the case, your information is handled under their own privacy terms, and we only use them for the purposes above.</p>
+
+          <h2 id="pp-6"><span class="legal-num">6</span>Cookies</h2>
+          <p>This website does not set its own cookies and does not use analytics or advertising trackers. Third-party services such as Google, Meta or Apple may set cookies when you use their links. Please review their policies and your browser settings.</p>
+
+          <h2 id="pp-7"><span class="legal-num">7</span>Children</h2>
+          <p>Our Children's and Youth Ministries serve people under 18, but this website is intended for parents, guardians and adults. We do not knowingly collect personal information from children through the website. If you are under 18, please ask a parent or guardian to contact us on your behalf. If you believe a child has sent us personal information, contact us and we will delete it.</p>
+
+          <h2 id="pp-8"><span class="legal-num">8</span>Photos of people</h2>
+          <p>Photos of our pastors, leaders and congregation appear on the site with the consent of the people shown (or, for children, a parent or guardian). If you appear in a photo and want it removed, contact us and we will take it down promptly.</p>
+
+          <h2 id="pp-9"><span class="legal-num">9</span>Your rights</h2>
+          <p>You may ask us to:</p>
+          <ul>
+            <li>tell you what personal information we hold about you, and who has seen it;</li>
+            <li>correct or delete information that is inaccurate, outdated or no longer needed;</li>
+            <li>stop using your information, or withdraw a consent you gave; and</li>
+            <li>explain how we process your information.</li>
+          </ul>
+          <p>To make a request, email <a href="mailto:middtacsa@gmail.com">middtacsa@gmail.com</a> or phone 013 242 5004, and mark it for the attention of the Information Officer. We may ask you to confirm your identity first.</p>
+          <p>If you are not satisfied with how we handle your information, you may complain to the Information Regulator (South Africa) at <a href="https://inforegulator.org.za" target="_blank" rel="noopener noreferrer">inforegulator.org.za</a>.</p>
+
+          <h2 id="pp-10"><span class="legal-num">10</span>Keeping your information safe</h2>
+          <p>We take reasonable technical and organisational steps to protect personal information against loss, misuse and unauthorised access. Messages sent by WhatsApp or email are kept only on Church devices and accounts, are accessible only to authorised Church staff and leaders, and are deleted when no longer needed for the purpose they were sent. No method of sending information over the internet is completely secure, so please do not send sensitive information (such as ID numbers or banking passwords) through the website or WhatsApp.</p>
+
+          <h2 id="pp-11"><span class="legal-num">11</span>Giving and bank details</h2>
+          <p>Our banking details are shown on the <a href="#giving" onclick="event.preventDefault();showPage('giving')">Give page</a> so you can make an EFT. We do not process card or online payments on this website and we never ask for your card details or banking passwords. Please confirm our banking details with the Church office before your first transfer if anything looks unusual.</p>
+
+          <h2 id="pp-12"><span class="legal-num">12</span>Changes to this policy</h2>
+          <p>We may update this policy from time to time. The "last updated" date at the top shows when it last changed, and the current version will always be on this website.</p>
+
+          <h2 id="pp-13"><span class="legal-num">13</span>Contact us</h2>
+          <p>Questions about this policy or your information: <a href="mailto:middtacsa@gmail.com">middtacsa@gmail.com</a>, 013 242 5004, or visit us at 450 Church Street, Mhluzi, Middelburg. Office hours: Tuesday and Thursday 09:00 to 16:00, Friday 09:00 to 13:00.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ TERMS & CONDITIONS PAGE ═══════════════════ -->
+<div id="page-terms" class="page">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <p class="eyebrow-light">Using This Website</p>
+      <h1>Terms &amp; Conditions</h1>
+      <div class="hero-divider"></div>
+      <p>The terms that apply when you use the website of The Alliance Church South Africa, Middelburg.</p>
+    </div>
+  </div>
+
+  <section class="bg-white legal-section">
+    <div class="legal-wrap">
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-label="Terms and Conditions sections">
+          <div class="legal-toc-label">On this page</div>
+          <ol>
+            <li><a href="#tc-1" onclick="event.preventDefault();legalJump('tc-1')">About this website</a></li>
+            <li><a href="#tc-2" onclick="event.preventDefault();legalJump('tc-2')">Using the website</a></li>
+            <li><a href="#tc-3" onclick="event.preventDefault();legalJump('tc-3')">Content and intellectual property</a></li>
+            <li><a href="#tc-4" onclick="event.preventDefault();legalJump('tc-4')">Services, events and information</a></li>
+            <li><a href="#tc-5" onclick="event.preventDefault();legalJump('tc-5')">Giving and offerings</a></li>
+            <li><a href="#tc-6" onclick="event.preventDefault();legalJump('tc-6')">Contact form and communications</a></li>
+            <li><a href="#tc-7" onclick="event.preventDefault();legalJump('tc-7')">Third-party links and services</a></li>
+            <li><a href="#tc-8" onclick="event.preventDefault();legalJump('tc-8')">Disclaimer</a></li>
+            <li><a href="#tc-9" onclick="event.preventDefault();legalJump('tc-9')">Limitation of liability</a></li>
+            <li><a href="#tc-10" onclick="event.preventDefault();legalJump('tc-10')">Changes to the website and these terms</a></li>
+            <li><a href="#tc-11" onclick="event.preventDefault();legalJump('tc-11')">Governing law</a></li>
+            <li><a href="#tc-12" onclick="event.preventDefault();legalJump('tc-12')">Contact us</a></li>
+          </ol>
+        </nav>
+
+        <article class="legal-body">
+          <div class="legal-meta">
+            <span><strong>Effective date:</strong> 3 December 2026</span>
+            <span><strong>Last updated:</strong> 22 November 2026</span>
+          </div>
+
+          <p>Welcome to the website of The Alliance Church South Africa, Middelburg ("TACSA Middelburg", "the Church", "we", "us"). By using this website you agree to these Terms and Conditions. If you do not agree, please do not use the site. Our <a href="#privacy" onclick="event.preventDefault();showPage('privacy')">Privacy Policy</a> explains how we handle your personal information.</p>
+
+          <h2 id="tc-1"><span class="legal-num">1</span>About this website</h2>
+          <p>This website shares information about our church: service times, ministries, events, leadership, how to give, and how to contact us. It is provided for general information and to help people connect with the Church.</p>
+
+          <h2 id="tc-2"><span class="legal-num">2</span>Using the website</h2>
+          <p>You agree to use the website lawfully and respectfully. You must not:</p>
+          <ul>
+            <li>use the site to harass, abuse, defame or mislead anyone, or to send spam or unsolicited promotions through our contact details;</li>
+            <li>attempt to hack, disrupt, overload or gain unauthorised access to the site or its hosting;</li>
+            <li>copy, scrape or republish the site's content in a way that suggests it comes from you or is endorsed by us; or</li>
+            <li>use the site in any way that breaks South African law.</li>
+          </ul>
+
+          <h2 id="tc-3"><span class="legal-num">3</span>Content and intellectual property</h2>
+          <p>The text, design, logo, photographs and other material on this website belong to the Church or are used with permission, and are protected by copyright and other laws. The TACSA name and logo belong to The Alliance Church in South Africa. You may view the site and share its pages or links for personal, non-commercial and church-related purposes. You may not reproduce, sell or alter our content or branding without our written permission.</p>
+          <p>Bible quotations are used for teaching and encouragement and remain the property of their respective publishers.</p>
+
+          <h2 id="tc-4"><span class="legal-num">4</span>Services, events and information</h2>
+          <p>Service times, event dates, office hours and ministry details are accurate to the best of our knowledge when published, but they can change at short notice, especially for special services and district or national events. Please phone or email the Church office (013 242 5004, <a href="mailto:middtacsa@gmail.com">middtacsa@gmail.com</a>) to confirm before travelling. The events calendar is a guide only.</p>
+          <p>Attending a service or event is at your own risk, subject to the Church's duty to take reasonable care of visitors on its premises.</p>
+
+          <h2 id="tc-5"><span class="legal-num">5</span>Giving and offerings</h2>
+          <ul>
+            <li>Tithes and offerings are voluntary gifts to the Church. The website does not process payments: you give by bank transfer (EFT) to the account shown on the <a href="#giving" onclick="event.preventDefault();showPage('giving')">Give page</a>, or in person at a service.</li>
+            <li>Please use your full name as the payment reference so we can record your gift.</li>
+            <li>Gifts are not refundable once made, except where we agree that a payment was made in error. Contact the Church office as soon as possible if that happens.</li>
+            <li>Receipts are issued on request. The Church does not currently hold Section 18A status, so it cannot issue tax-deductible (Section 18A) certificates. It is working to obtain that status.</li>
+            <li>Before making a first transfer, please confirm the banking details with the Church office if you have any doubt. The Church will never ask you to pay into a different account by email, SMS or WhatsApp without confirming it with you directly.</li>
+          </ul>
+
+          <h2 id="tc-6"><span class="legal-num">6</span>Contact form and communications</h2>
+          <p>The Contact form opens WhatsApp with your message pre-filled for you to send to the Church's WhatsApp number (+27 75 096 5794). Messages you send are handled as described in our <a href="#privacy" onclick="event.preventDefault();showPage('privacy')">Privacy Policy</a>.</p>
+          <p class="legal-note">Please do not use the form for emergencies. If you are in danger or need urgent medical help, call the South African Police Service (10111) or emergency services (112) immediately.</p>
+          <p>We may reply by WhatsApp, phone or email using the contact details you provide, and we will not use them for any unrelated purpose.</p>
+
+          <h2 id="tc-7"><span class="legal-num">7</span>Third-party links and services</h2>
+          <p>The site links to or loads services from third parties, including Facebook, WhatsApp, Google Maps, Apple Maps, Google Fonts and Tailwind CSS. We do not control these services, are not responsible for their content or privacy practices, and do not endorse them by linking to them. Your use of them is governed by their own terms.</p>
+
+          <h2 id="tc-8"><span class="legal-num">8</span>Disclaimer</h2>
+          <p>The website and its content are provided "as is" and "as available". The articles, teachings and messages on the site reflect the beliefs of our church and are shared for spiritual encouragement. They are not professional medical, legal, financial or counselling advice. If you need such advice, please consult a qualified professional.</p>
+          <p>We do not guarantee that the website will always be available, error-free or free of viruses or other harmful components.</p>
+
+          <h2 id="tc-9"><span class="legal-num">9</span>Limitation of liability</h2>
+          <p>To the fullest extent permitted by South African law, the Church, its pastors, leaders, deacons, staff and volunteers are not liable for any loss or damage (including indirect or consequential loss) that arises from your use of, or inability to use, this website, or from relying on its content. Nothing in these terms limits any right you have under the Consumer Protection Act 68 of 2008 or any other law that cannot be excluded.</p>
+
+          <h2 id="tc-10"><span class="legal-num">10</span>Changes to the website and these terms</h2>
+          <p>We may change, suspend or remove any part of the website at any time. We may also update these terms. The "last updated" date shows the latest version, and continuing to use the site after a change means you accept the updated terms.</p>
+
+          <h2 id="tc-11"><span class="legal-num">11</span>Governing law</h2>
+          <p>These terms are governed by the laws of the Republic of South Africa. Any dispute will be subject to the jurisdiction of the South African courts. We encourage you to speak to us first so that we can try to resolve any concern together.</p>
+
+          <h2 id="tc-12"><span class="legal-num">12</span>Contact us</h2>
+          <p class="legal-address">
+            <strong>The Alliance Church South Africa, Middelburg</strong><br>
+            450 Church Street, Mhluzi, Middelburg, 1053, Mpumalanga<br>
+            Phone: 013 242 5004<br>
+            Email: <a href="mailto:middtacsa@gmail.com">middtacsa@gmail.com</a><br>
+            Office hours: Tuesday and Thursday 09:00 to 16:00, Friday 09:00 to 13:00
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer class="footer" id="footerSection">
   <div class="footer-img-veil"></div>
@@ -2632,6 +2958,10 @@
             <svg width="14" height="14" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012.18 1h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.93 6.94l1.51-1.51a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
             <span>013 242 5004</span>
           </div>
+          <a class="footer-contact-item map-link" href="https://wa.me/27750965794" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;"><path d="M3 21l1.65-4.95A9 9 0 1112 21a8.96 8.96 0 01-4.95-1.48L3 21z"/></svg>
+            <span>WhatsApp: +27 75 096 5794</span>
+          </a>
           <a class="footer-contact-item map-link" href="mailto:middtacsa@gmail.com">
             <svg width="14" height="14" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <span>middtacsa@gmail.com</span>
@@ -2641,6 +2971,10 @@
     </div>
     <div class="footer-bottom">
       <div class="footer-copy">© 2026 The Alliance Church South Africa, Middelburg. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#privacy" onclick="event.preventDefault();showPage('privacy')">Privacy Policy</a>
+        <a href="#terms" onclick="event.preventDefault();showPage('terms')">Terms &amp; Conditions</a>
+      </div>
       <div style="font-size:12px;color:rgba(255,255,255,0.25);">Tue &amp; Thu 09:00–16:00 · Fri 09:00–13:00</div>
       <div class="footer-social">
         <a class="social-btn" href="https://www.facebook.com/profile.php?id=100066601662682" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page">
@@ -2679,11 +3013,16 @@
     if (email) text += 'Email: ' + email + '\n';
     if (phone) text += 'Phone: ' + phone + '\n';
     text += '\nMessage:\n' + msg;
-    const number = '27132425004';
+    const number = '27750965794';
     window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(text), '_blank');
   }
 
-  const pages = ['home', 'services', 'events', 'gallery', 'giving', 'about', 'contact'];
+  const pages = ['home', 'services', 'events', 'gallery', 'giving', 'about', 'contact', 'privacy', 'terms'];
+
+  function legalJump(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function showPage(id) {
     pages.forEach(p => {

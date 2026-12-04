@@ -1628,6 +1628,12 @@
             </div>
             <div class="addr-text">013 242 5004</div>
           </div>
+          <a class="addr-row map-link" href="https://wa.me/27750965794" target="_blank" rel="noopener noreferrer">
+            <div class="addr-icon">
+              <svg width="15" height="15" fill="none" stroke="var(--navy)" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21l1.65-4.95A9 9 0 1112 21a8.96 8.96 0 01-4.95-1.48L3 21z"/></svg>
+            </div>
+            <div class="addr-text">WhatsApp: +27 75 096 5794</div>
+          </a>
           <a class="addr-row map-link" style="margin-bottom:0;" href="mailto:middtacsa@gmail.com">
             <div class="addr-icon">
               <svg width="15" height="15" fill="none" stroke="var(--navy)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -2506,7 +2512,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:14px;">
             <div>
               <p class="eyebrow">Monthly View · Mathaileni Calendar</p>
-              <h2 class="section-title" id="cal-month-title">July 2026</h2>
+              <h2 class="section-title" id="cal-month-title">&nbsp;</h2>
             </div>
             <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-mid);">
@@ -3257,170 +3263,34 @@
   })();
 </script>
 
-<!-- MATHAILENI CALENDAR 2026 -->
+<!-- EVENTS CALENDAR: events live in calendar/<year>.txt; scripts/build-calendar.mjs
+     turns them into calendar/events.json, which this script reads. -->
 <script>
 (function() {
-  const CAL_YEAR = 2026;
+  const CALENDAR_URL = 'calendar/events.json';
   const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-
-  // Source: Mathaileni Calendar 2026 (TACSA). type: 'local' (green in print, gold on site) or 'wide' (district/national, navy on site).
-  // day/endDay give the range as printed; for events spanning into the next month, endLabel carries the full text shown in the sidebar.
-  const events = [
-    [ // January
-      { day: 7, label: "Ministers' Council", type: 'wide' },
-      { day: 10, label: 'DCC & District Conference', type: 'wide' },
-      { day: 17, label: 'National Prayer & Fasting Day', type: 'wide' },
-      { day: 21, label: 'Roadshow', type: 'wide' },
-      { day: 18, label: 'Career Exhibition', type: 'local' },
-      { day: 19, endDay: 25, label: 'Prayer & Fasting', type: 'local' },
-      { day: 30, label: 'Youth Fellowship', type: 'local' },
-    ],
-    [ // February
-      { day: 6, endDay: 8, label: 'Sunday School Seminar', type: 'wide' },
-      { day: 28, label: 'Leadership Workshop', type: 'wide' },
-      { day: 8, label: 'Family Day', type: 'local' },
-      { day: 9, label: 'Cell Group Fellowship', type: 'local' },
-      { day: 10, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 14, label: 'Romantic Fellowship', type: 'local' },
-      { day: 18, label: 'Bible Study', type: 'local' },
-      { day: 24, label: 'Midweek Worship', type: 'local' },
-      { day: 27, label: 'Youth Fellowship', type: 'local' },
-    ],
-    [ // March
-      { day: 1, label: 'Office, Prayer & Offering Day', type: 'wide' },
-      { day: 7, label: 'Ladies Convention', type: 'wide' },
-      { day: 18, label: "Ministers' Council", type: 'wide' },
-      { day: 21, label: 'Sunday School Planning', type: 'wide' },
-      { day: 26, label: "Overseers' Meeting", type: 'wide' },
-      { day: 4, label: 'Bible Study', type: 'local' },
-      { day: 10, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 14, label: 'Water Baptism', type: 'local' },
-      { day: 14, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 16, label: 'Cell Group Fellowship', type: 'local' },
-      { day: 24, label: 'Midweek Worship', type: 'local' },
-      { day: 27, endDay: 28, label: 'Youth Local Camp', type: 'local' },
-      { day: 29, label: 'Fundraising Day', type: 'local' },
-      { day: 30, endDay: 1, endLabelSuffix: ' Apr', label: 'Passover Revival', type: 'local' },
-    ],
-    [ // April
-      { day: 3, endDay: 5, label: 'Passover Celebration', type: 'wide' },
-      { day: 30, endDay: 3, endLabelSuffix: ' May', label: "Ministers' Wives Convention", type: 'wide' },
-      { day: 11, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 14, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 17, label: 'Youth Fellowship', type: 'local' },
-      { day: 19, label: 'Family Day', type: 'local' },
-      { day: 20, label: 'Cell Group Fellowship', type: 'local' },
-    ],
-    [ // May
-      { day: 1, label: "Men's Convention", type: 'wide' },
-      { day: 10, label: 'PBC Day', type: 'wide' },
-      { day: 16, label: 'Youth Convention', type: 'wide' },
-      { day: 23, label: 'Group A & B Workshop', type: 'wide' },
-      { day: 29, label: "Ministers' Dinner", type: 'wide' },
-      { day: 6, label: 'Bible Study', type: 'local' },
-      { day: 9, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 10, label: "Mother's Day", type: 'local' },
-      { day: 12, label: "Senior Citizens' Day", type: 'local' },
-      { day: 18, label: 'Cell Group Fellowship', type: 'local' },
-      { day: 24, label: 'Spirit Filled Sunday', type: 'local' },
-      { day: 31, label: 'Family Day', type: 'local' },
-    ],
-    [ // June
-      { day: 6, label: 'District Prayer Revival', type: 'wide' },
-      { day: 7, label: 'Pulpit Exchange', type: 'wide' },
-      { day: 18, label: "Overseers' Meeting", type: 'wide' },
-      { day: 30, endDay: 2, endLabelSuffix: ' Jul', label: "Ministers' Convention", type: 'wide' },
-      { day: 9, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 13, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 16, label: 'Youth Celebration', type: 'local' },
-      { day: 28, label: 'Fundraising Day', type: 'local' },
-    ],
-    [ // July
-      { day: 3, endDay: 5, label: 'Youth Camp', type: 'wide' },
-      { day: 25, label: "Ladies' Convention", type: 'wide' },
-      { day: 31, endDay: 1, endLabelSuffix: ' Aug', label: "Men's Convention", type: 'wide' },
-      { day: 6, label: 'Cell Group Fellowship', type: 'local' },
-      { day: 11, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 13, endDay: 19, label: 'Prayer & Fasting', type: 'local' },
-      { day: 14, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 18, label: 'Kingdom Mandate', type: 'local' },
-      { day: 26, label: 'Family Day', type: 'local' },
-    ],
-    [ // August
-      { day: 8, label: "Ladies' Convention", type: 'wide' },
-      { day: 14, label: "Ministers' Council", type: 'wide' },
-      { day: 28, endDay: 30, label: 'Sunday School Camp', type: 'wide' },
-      { day: 5, label: 'Bible Study', type: 'local' },
-      { day: 8, endDay: 9, label: 'Ladies Convention', type: 'local' },
-      { day: 11, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 14, label: 'Youth Fellowship', type: 'local' },
-      { day: 17, label: 'Cell Group Fellowship', type: 'local' },
-      { day: 18, label: 'Midweek Worship', type: 'local' },
-      { day: 22, label: 'Kingdom Mandate', type: 'local' },
-    ],
-    [ // September
-      { day: 10, label: "Overseers' Meeting", type: 'wide' },
-      { day: 28, endDay: 2, endLabelSuffix: ' Oct', label: 'Ladies Convention', type: 'wide' },
-      { day: 4, endDay: 6, label: 'Family Outing', type: 'local' },
-      { day: 7, label: 'Cell Group Fellowship', type: 'local' },
-      { day: 8, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 8, label: 'Midweek Worship', type: 'local' },
-      { day: 12, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 16, label: 'Bible Study', type: 'local' },
-      { day: 18, label: 'Youth Fellowship', type: 'local' },
-      { day: 19, label: 'Kingdom Mandate', type: 'local' },
-    ],
-    [ // October
-      { day: 11, label: 'PBC Fundraising Day', type: 'wide' },
-      { day: 11, endDay: 14, label: "Minister's Retreat", type: 'wide' },
-      { day: 22, label: "Overseers' Meeting", type: 'wide' },
-      { day: 3, label: 'Water Baptism', type: 'local' },
-      { day: 8, label: 'Midweek Worship', type: 'local' },
-      { day: 10, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 13, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 14, label: 'Bible Study', type: 'local' },
-      { day: 18, label: 'Exam Prayer', type: 'local' },
-    ],
-    [ // November
-      { day: 5, endDay: 8, label: "Senior Citizens' Tour", type: 'wide' },
-      { day: 11, label: "Ministers' Council", type: 'wide' },
-      { day: 21, label: 'DCC & District Conference', type: 'wide' },
-      { day: 28, label: 'PBC Graduation Day', type: 'wide' },
-      { day: 2, label: 'Cell Group Fellowship', type: 'local' },
-      { day: 8, label: 'Family Day', type: 'local' },
-      { day: 9, endDay: 15, label: 'Prayer & Fasting', type: 'local' },
-      { day: 10, label: "Senior Citizens' Fellowship", type: 'local' },
-      { day: 14, label: 'Men & Ladies Fellowship', type: 'local' },
-      { day: 22, label: "Kingdom Kids' Concert", type: 'local' },
-      { day: 28, endDay: 29, label: "Men's Convention", type: 'local' },
-    ],
-    [ // December
-      { day: 3, endDay: 5, label: 'National Conference', type: 'wide' },
-      { day: 11, endDay: 13, label: 'Summer Youth Camp', type: 'wide' },
-      { day: 4, endDay: 5, label: 'Youth & Recreation Festival', type: 'local' },
-      { day: 13, label: 'Thanksgiving & Appreciation', type: 'local' },
-      { day: 25, label: 'Christmas Fellowship', type: 'local' },
-      { day: 31, label: 'Crossover Prayer', type: 'local' },
-    ],
-  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
   const today = new Date();
-  let calMonth = (today.getFullYear() === CAL_YEAR) ? today.getMonth() : 0;
+  let years = {};             // { 2026: [[Jan events], ..., [Dec events]] }
+  let firstKey = 0, lastKey = 0; // month keys: year*12 + monthIndex
+  let calYear = today.getFullYear(), calMonth = today.getMonth();
+  const key = () => calYear * 12 + calMonth;
 
-  function daysInMonth(monthIdx) { return new Date(CAL_YEAR, monthIdx + 1, 0).getDate(); }
+  function monthEvents() { return (years[calYear] && years[calYear][calMonth]) || []; }
+  function daysInMonth() { return new Date(calYear, calMonth + 1, 0).getDate(); }
 
   function renderGrid() {
     const grid = document.getElementById('cal-grid');
     if (!grid) return;
     grid.innerHTML = '';
 
-    const firstWeekday = new Date(CAL_YEAR, calMonth, 1).getDay(); // 0=Sun
-    const totalDays = daysInMonth(calMonth);
-    const monthEvents = events[calMonth];
-    const isCurrentMonth = today.getFullYear() === CAL_YEAR && today.getMonth() === calMonth;
+    const firstWeekday = new Date(calYear, calMonth, 1).getDay(); // 0=Sun
+    const totalDays = daysInMonth();
+    const isCurrentMonth = today.getFullYear() === calYear && today.getMonth() === calMonth;
 
     const eventsByDay = {};
-    monthEvents.forEach(ev => {
+    monthEvents().forEach(ev => {
       const end = (ev.endDay !== undefined && ev.endDay >= ev.day) ? ev.endDay : ev.day;
       for (let d = ev.day; d <= Math.min(end, totalDays); d++) {
         (eventsByDay[d] = eventsByDay[d] || []).push(ev);
@@ -3433,32 +3303,30 @@
       const dayNum = i - firstWeekday + 1;
       if (dayNum < 1 || dayNum > totalDays) {
         html += '<div class="cal-day is-blank"></div>';
-        continue;
+      } else {
+        const isToday = isCurrentMonth && dayNum === today.getDate();
+        let badges = '';
+        (eventsByDay[dayNum] || []).forEach(ev => {
+          badges += `<div class="cal-badge ${ev.type}" title="${esc(ev.label)}">${esc(ev.label)}</div>`;
+        });
+        html += `<div class="cal-day${isToday ? ' is-today' : ''}"><div class="cal-day-num">${dayNum}</div>${badges}</div>`;
       }
-      const isToday = isCurrentMonth && dayNum === today.getDate();
-      let badges = '';
-      (eventsByDay[dayNum] || []).forEach(ev => {
-        badges += `<div class="cal-badge ${ev.type}" title="${ev.label}">${ev.label}</div>`;
-      });
-      html += `<div class="cal-day${isToday ? ' is-today' : ''}"><div class="cal-day-num">${dayNum}</div>${badges}</div>`;
-
-      if ((i + 1) % 7 === 0 && i + 1 < totalCells) {
+      if ((i + 1) % 7 === 0) {
         grid.insertAdjacentHTML('beforeend', `<div style="display:grid;grid-template-columns:repeat(7,1fr);">${html}</div>`);
         html = '';
       }
     }
-    if (html) grid.insertAdjacentHTML('beforeend', `<div style="display:grid;grid-template-columns:repeat(7,1fr);">${html}</div>`);
   }
 
-  function renderSidebar() {
+  function renderSidebar(message) {
     const list = document.getElementById('cal-events-list');
     const title = document.getElementById('cal-sidebar-title');
     if (!list) return;
     title.textContent = 'Events in ' + MONTH_NAMES[calMonth];
 
-    const sorted = events[calMonth].slice().sort((a, b) => a.day - b.day);
-    if (!sorted.length) {
-      list.innerHTML = '<p style="font-size:13px;color:var(--text-mid);">No listed events this month, regular services continue as usual.</p>';
+    const sorted = monthEvents().slice().sort((a, b) => a.day - b.day);
+    if (message || !sorted.length) {
+      list.innerHTML = `<p style="font-size:13px;color:var(--text-mid);">${message || 'No listed events this month, regular services continue as usual.'}</p>`;
       return;
     }
     list.innerHTML = sorted.map(ev => {
@@ -3469,11 +3337,11 @@
       return `
             <div style="background:var(--cream);border-radius:14px;padding:16px 20px;display:flex;gap:16px;align-items:flex-start;border-left:4px solid ${color};">
               <div style="text-align:center;flex-shrink:0;min-width:50px;">
-                <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:${color};line-height:1.1;">${dateStr}</div>
+                <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:${color};line-height:1.1;">${esc(dateStr)}</div>
                 <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-light);">${MONTH_NAMES[calMonth].slice(0,3)}</div>
               </div>
               <div>
-                <div style="font-weight:700;color:var(--navy);font-size:14px;">${ev.label}</div>
+                <div style="font-weight:700;color:var(--navy);font-size:14px;">${esc(ev.label)}</div>
                 <div style="font-size:11px;color:var(--text-light);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">${ev.type === 'local' ? 'Local' : 'District / National'}</div>
               </div>
             </div>`;
@@ -3481,25 +3349,42 @@
   }
 
   function renderNavButtons() {
-    document.getElementById('cal-prev').disabled = (calMonth === 0);
-    document.getElementById('cal-next').disabled = (calMonth === 11);
+    document.getElementById('cal-prev').disabled = key() <= firstKey;
+    document.getElementById('cal-next').disabled = key() >= lastKey;
   }
 
   window.calChangeMonth = function(delta) {
-    const next = calMonth + delta;
-    if (next < 0 || next > 11) return;
-    calMonth = next;
+    const next = key() + delta;
+    if (next < firstKey || next > lastKey) return;
+    calYear = Math.floor(next / 12);
+    calMonth = next % 12;
     renderAll();
   };
 
-  function renderAll() {
-    document.getElementById('cal-month-title').textContent = MONTH_NAMES[calMonth] + ' ' + CAL_YEAR;
+  function renderAll(message) {
+    document.getElementById('cal-month-title').textContent = MONTH_NAMES[calMonth] + ' ' + calYear;
     renderGrid();
-    renderSidebar();
+    renderSidebar(message);
     renderNavButtons();
   }
 
-  renderAll();
+  // Before the events arrive: show this month with no navigation.
+  firstKey = lastKey = key();
+  renderAll('Loading events…');
+
+  fetch(CALENDAR_URL, { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      years = data.years || {};
+      const nums = Object.keys(years).map(Number).filter(Boolean).sort((a, b) => a - b);
+      const thisKey = today.getFullYear() * 12 + today.getMonth();
+      // From January of the first year on file to December of the last one
+      // (or to this month, if the newest year hasn't been added yet).
+      firstKey = nums.length ? Math.min(nums[0] * 12, thisKey) : thisKey;
+      lastKey = nums.length ? Math.max(nums[nums.length - 1] * 12 + 11, thisKey) : thisKey;
+      renderAll();
+    })
+    .catch(() => renderAll('The calendar could not be loaded. Please refresh the page, or contact the Church office.'));
 })();
 </script>
 

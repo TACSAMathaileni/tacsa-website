@@ -1,0 +1,145 @@
+# TACSA Middelburg events calendar 2026 (from the Mathaileni Calendar 2026)
+#
+# One event per line:   date | event name | local OR district OR national
+#   7 | Bible Study | local
+#   19 - 25 | Prayer & Fasting | local
+#   30 - 1 Apr | Passover Revival | local     <- runs into the next month
+#
+# Lines starting with # are notes and do not show on the website.
+# How-to guide: see README.md in this folder.
+
+JANUARY
+7 | Ministers' Council | district
+10 | DCC & District Conference | district
+17 | National Prayer & Fasting Day | district
+18 | Career Exhibition | local
+19 - 25 | Prayer & Fasting | local
+21 | Roadshow | district
+30 | Youth Fellowship | local
+
+FEBRUARY
+6 - 8 | Sunday School Seminar | district
+8 | Family Day | local
+9 | Cell Group Fellowship | local
+10 | Senior Citizens' Fellowship | local
+14 | Romantic Fellowship | local
+18 | Bible Study | local
+24 | Midweek Worship | local
+27 | Youth Fellowship | local
+28 | Leadership Workshop | district
+
+MARCH
+1 | Office, Prayer & Offering Day | district
+4 | Bible Study | local
+7 | Ladies Convention | district
+10 | Senior Citizens' Fellowship | local
+14 | Water Baptism | local
+14 | Men & Ladies Fellowship | local
+16 | Cell Group Fellowship | local
+18 | Ministers' Council | district
+21 | Sunday School Planning | district
+24 | Midweek Worship | local
+26 | Overseers' Meeting | district
+27 - 28 | Youth Local Camp | local
+29 | Fundraising Day | local
+30 - 1 Apr | Passover Revival | local
+
+APRIL
+3 - 5 | Passover Celebration | district
+11 | Men & Ladies Fellowship | local
+14 | Senior Citizens' Fellowship | local
+17 | Youth Fellowship | local
+19 | Family Day | local
+20 | Cell Group Fellowship | local
+30 - 3 May | Ministers' Wives Convention | district
+
+MAY
+1 | Men's Convention | district
+6 | Bible Study | local
+9 | Men & Ladies Fellowship | local
+10 | PBC Day | district
+10 | Mother's Day | local
+12 | Senior Citizens' Day | local
+16 | Youth Convention | district
+18 | Cell Group Fellowship | local
+23 | Group A & B Workshop | district
+24 | Spirit Filled Sunday | local
+29 | Ministers' Dinner | district
+31 | Family Day | local
+
+JUNE
+6 | District Prayer Revival | district
+7 | Pulpit Exchange | district
+9 | Senior Citizens' Fellowship | local
+13 | Men & Ladies Fellowship | local
+16 | Youth Celebration | local
+18 | Overseers' Meeting | district
+28 | Fundraising Day | local
+30 - 2 Jul | Ministers' Convention | district
+
+JULY
+3 - 5 | Youth Camp | district
+6 | Cell Group Fellowship | local
+11 | Men & Ladies Fellowship | local
+13 - 19 | Prayer & Fasting | local
+14 | Senior Citizens' Fellowship | local
+18 | Kingdom Mandate | local
+25 | Ladies' Convention | district
+26 | Family Day | local
+31 - 1 Aug | Men's Convention | district
+
+AUGUST
+5 | Bible Study | local
+8 | Ladies' Convention | district
+8 - 9 | Ladies Convention | local
+11 | Senior Citizens' Fellowship | local
+14 | Ministers' Council | district
+14 | Youth Fellowship | local
+17 | Cell Group Fellowship | local
+18 | Midweek Worship | local
+22 | Kingdom Mandate | local
+28 - 30 | Sunday School Camp | district
+
+SEPTEMBER
+4 - 6 | Family Outing | local
+7 | Cell Group Fellowship | local
+8 | Senior Citizens' Fellowship | local
+8 | Midweek Worship | local
+10 | Overseers' Meeting | district
+12 | Men & Ladies Fellowship | local
+16 | Bible Study | local
+18 | Youth Fellowship | local
+19 | Kingdom Mandate | local
+28 - 2 Oct | Ladies Convention | district
+
+OCTOBER
+3 | Water Baptism | local
+8 | Midweek Worship | local
+10 | Men & Ladies Fellowship | local
+11 | PBC Fundraising Day | district
+11 - 14 | Minister's Retreat | district
+13 | Senior Citizens' Fellowship | local
+14 | Bible Study | local
+18 | Exam Prayer | local
+22 | Overseers' Meeting | district
+
+NOVEMBER
+2 | Cell Group Fellowship | local
+5 - 8 | Senior Citizens' Tour | district
+8 | Family Day | local
+9 - 15 | Prayer & Fasting | local
+10 | Senior Citizens' Fellowship | local
+11 | Ministers' Council | district
+14 | Men & Ladies Fellowship | local
+21 | DCC & District Conference | district
+22 | Kingdom Kids' Concert | local
+28 | PBC Graduation Day | district
+28 - 29 | Men's Convention | local
+
+DECEMBER
+3 - 5 | National Conference | district
+4 - 5 | Youth & Recreation Festival | local
+11 - 13 | Summer Youth Camp | district
+13 | Thanksgiving & Appreciation | local
+25 | Christmas Fellowship | local
+31 | Crossover Prayer | local

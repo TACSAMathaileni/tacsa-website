@@ -3,6 +3,7 @@
 This repository holds the church website. When anything here changes, the website updates by itself in about 1–2 minutes.
 
 - **To add or remove gallery photos**, open the [gallery](gallery/) folder and follow the instructions there.
+- **To add or change events on the calendar** (for example next year's calendar), open the [calendar](calendar/) folder and follow the instructions there.
 - **To check that an update has finished**, open the **Actions** tab. A green tick means the website is live.
 
 ---

@@ -10,7 +10,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -116,3 +116,11 @@ if (skipped.length) {
   skipped.forEach(f => console.warn('  ' + f));
 }
 if (!sharp) console.log('\n(sharp not installed: using original photos, no resized copies.)');
+
+// Also build the events calendar (calendar/<year>.txt -> calendar/events.json),
+// so the existing "Publish website" action publishes it without any changes.
+const calendarScript = path.join(ROOT, 'scripts', 'build-calendar.mjs');
+if (fs.existsSync(calendarScript)) {
+  console.log('\nEvents calendar:');
+  await import(pathToFileURL(calendarScript).href);
+}
